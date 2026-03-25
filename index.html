@@ -1,0 +1,1112 @@
+
+<style>
+.guide {
+  --ui-accent: #1e40af;
+  --ui-accent-subtle: #eff6ff;
+  --ui-border: #e2e8f0;
+  --ui-border-strong: #cbd5e1;
+  --ui-surface: #ffffff;
+  --ui-surface-muted: #f8fafc;
+  --ui-text: #0f172a;
+  --ui-text-secondary: #475569;
+  --ui-text-muted: #64748b;
+  --ui-radius: 6px;
+  --ui-radius-sm: 4px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 42rem;
+  margin-inline: auto;
+  min-width: 0;
+  align-self: center;
+  padding-block: 1.25rem;
+  padding-inline: clamp(1rem, 5vw, 1.75rem);
+  color: var(--color-text-primary, var(--ui-text));
+  font-family: var(--font-sans, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+}
+
+.guide * { box-sizing: border-box; }
+
+.hero {
+  background: var(--color-background-secondary, var(--ui-surface-muted));
+  border: 1px solid var(--color-border-tertiary, var(--ui-border));
+  border-radius: var(--border-radius-lg, var(--ui-radius));
+  padding: 1.35rem 1.5rem 1.4rem;
+  margin-bottom: 1.75rem;
+  border-left: 3px solid var(--ui-accent);
+}
+.hero h1 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary, var(--ui-text));
+  margin-bottom: 0.5rem;
+  line-height: 1.35;
+}
+.hero p {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary, var(--ui-text-secondary));
+  line-height: 1.65;
+  max-width: 62ch;
+}
+
+.toc {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 36rem) {
+  .toc { grid-template-columns: 1fr; }
+}
+a.toc-btn {
+  text-decoration: none;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.toc-btn {
+  display: block;
+  background: var(--color-background-primary, var(--ui-surface));
+  border: 1px solid var(--color-border-tertiary, var(--ui-border));
+  border-radius: var(--border-radius-md, var(--ui-radius-sm));
+  padding: 0.65rem 0.85rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.toc-btn:hover {
+  background: var(--color-background-secondary, var(--ui-surface-muted));
+  border-color: var(--color-border-secondary, var(--ui-border-strong));
+}
+.toc-btn:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+.toc-btn .num {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-text-tertiary, var(--ui-text-muted));
+  display: block;
+  margin-bottom: 0.2rem;
+  text-transform: uppercase;
+}
+.toc-btn .label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-primary, var(--ui-text));
+  line-height: 1.35;
+}
+
+.section { margin-bottom: 2.25rem; }
+.section[id] {
+  scroll-margin-top: 1.25rem;
+}
+.section-header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--color-border-tertiary, var(--ui-border));
+}
+.section-badge {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ui-text-muted);
+  background: var(--ui-surface-muted);
+  border: 1px solid var(--ui-border);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--ui-radius-sm);
+  white-space: nowrap;
+}
+.section h2 {
+  font-size: clamp(1rem, 2.5vw, 1.0625rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary, var(--ui-text));
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.concept-card {
+  background: var(--color-background-primary, var(--ui-surface));
+  border: 1px solid var(--color-border-tertiary, var(--ui-border));
+  border-radius: var(--border-radius-lg, var(--ui-radius));
+  padding: 1rem 1.15rem;
+  margin-bottom: 0.65rem;
+}
+.concept-card .term {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-primary, var(--ui-text));
+  margin-bottom: 0.35rem;
+  letter-spacing: -0.01em;
+}
+.concept-card .def {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary, var(--ui-text-secondary));
+  line-height: 1.65;
+}
+.concept-card .ejemplo {
+  font-size: 0.75rem;
+  color: var(--ui-text-secondary);
+  background: var(--ui-surface-muted);
+  border-left: 3px solid var(--ui-accent);
+  border-radius: 0 var(--ui-radius-sm) var(--ui-radius-sm) 0;
+  padding: 0.55rem 0.75rem;
+  margin-top: 0.75rem;
+  line-height: 1.55;
+}
+.concept-card .ejemplo::before {
+  content: "Ejemplo · ";
+  font-weight: 600;
+  color: var(--ui-accent);
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  margin-bottom: 0.65rem;
+  border: 1px solid var(--color-border-tertiary, var(--ui-border));
+  border-radius: var(--ui-radius);
+  overflow: hidden;
+}
+.comparison-table th {
+  background: var(--color-background-secondary, var(--ui-surface-muted));
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-primary, var(--ui-text));
+  border-bottom: 1px solid var(--color-border-tertiary, var(--ui-border));
+}
+.comparison-table td {
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--color-border-tertiary, var(--ui-border));
+  color: var(--color-text-secondary, var(--ui-text-secondary));
+  vertical-align: top;
+  line-height: 1.55;
+}
+.comparison-table tr:last-child td { border-bottom: none; }
+
+.guide-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 0.65rem;
+  scrollbar-gutter: stable;
+}
+.guide-table-scroll .comparison-table {
+  margin-bottom: 0;
+  min-width: 34rem;
+}
+
+.tag-oltp {
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.6875rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--ui-radius-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1px solid #cbd5e1;
+}
+.tag-olap {
+  background: #f8fafc;
+  color: #1e3a5a;
+  font-size: 0.6875rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--ui-radius-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1px solid #94a3b8;
+}
+
+.quiz-q {
+  background: var(--color-background-primary, var(--ui-surface));
+  border: 1px solid var(--color-border-tertiary, var(--ui-border));
+  border-radius: var(--border-radius-lg, var(--ui-radius));
+  padding: 1rem 1.15rem;
+  margin-bottom: 0.75rem;
+}
+.quiz-q .question {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-primary, var(--ui-text));
+  margin-bottom: 0.65rem;
+  line-height: 1.5;
+}
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.quiz-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  background: var(--color-background-secondary, var(--ui-surface-muted));
+  border: 1px solid var(--color-border-tertiary, var(--ui-border));
+  border-radius: var(--border-radius-md, var(--ui-radius-sm));
+  padding: 0.55rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary, var(--ui-text-secondary));
+  transition: background 0.15s ease, border-color 0.15s ease;
+  line-height: 1.5;
+  text-align: left;
+}
+.quiz-opt:hover {
+  background: var(--color-background-primary, var(--ui-surface));
+  border-color: var(--color-border-secondary, var(--ui-border-strong));
+}
+.quiz-opt.correct {
+  background: #f0fdf4;
+  border-color: #15803d;
+  color: #14532d;
+}
+.quiz-opt.wrong {
+  background: #fef2f2;
+  border-color: #b91c1c;
+  color: #7f1d1d;
+}
+.quiz-opt.revealed {
+  background: #ecfdf5;
+  border-color: #16a34a;
+  color: #14532d;
+  opacity: 0.85;
+}
+.quiz-feedback {
+  margin-top: 0.55rem;
+  font-size: 0.75rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--ui-radius-sm);
+  line-height: 1.55;
+  display: none;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.ok {
+  background: #f0fdf4;
+  color: #14532d;
+  border: 1px solid #bbf7d0;
+}
+.quiz-feedback.fail {
+  background: #fef2f2;
+  color: #7f1d1d;
+  border: 1px solid #fecaca;
+}
+
+.data-problem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--border-radius-md, var(--ui-radius-sm));
+  background: var(--color-background-primary, var(--ui-surface));
+  border: 1px solid var(--color-border-tertiary, var(--ui-border));
+  margin-bottom: 0.45rem;
+}
+.problem-icon {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--ui-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+  border: 1px solid var(--ui-border-strong);
+  background: var(--ui-surface-muted);
+  color: var(--ui-text);
+}
+.icon-dup,
+.icon-inc,
+.icon-empty,
+.icon-typo {
+  background: var(--ui-surface-muted);
+  color: var(--ui-text-secondary);
+}
+.problem-body .title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-primary, var(--ui-text));
+  margin-bottom: 0.15rem;
+}
+.problem-body .desc {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary, var(--ui-text-secondary));
+  line-height: 1.55;
+}
+.problem-body .example {
+  font-size: 0.75rem;
+  color: var(--color-text-tertiary, var(--ui-text-muted));
+  margin-top: 0.35rem;
+  font-style: normal;
+}
+
+.model-card {
+  border: 1px solid var(--color-border-tertiary, var(--ui-border));
+  border-radius: var(--border-radius-lg, var(--ui-radius));
+  overflow: hidden;
+  margin-bottom: 0.65rem;
+}
+.model-header {
+  padding: 0.55rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border-bottom: 1px solid var(--ui-border);
+}
+.model-estrella {
+  background: var(--ui-surface-muted);
+  color: var(--ui-text);
+  border-left: 3px solid var(--ui-accent);
+}
+.model-copo {
+  background: var(--ui-surface-muted);
+  color: var(--ui-text);
+  border-left: 3px solid #0e7490;
+}
+.model-constelacion {
+  background: var(--ui-surface-muted);
+  color: var(--ui-text);
+  border-left: 3px solid #6d28d9;
+}
+.model-body {
+  padding: 0.75rem 0.9rem;
+  background: var(--color-background-primary, var(--ui-surface));
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary, var(--ui-text-secondary));
+  line-height: 1.65;
+}
+.model-pros-cons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid var(--ui-border);
+}
+@media (max-width: 35rem) {
+  .model-pros-cons { grid-template-columns: 1fr; }
+}
+.pros {
+  padding: 0.55rem 0.75rem;
+  background: #f8fafc;
+  font-size: 0.75rem;
+  color: var(--ui-text-secondary);
+  border-right: 1px solid var(--ui-border);
+}
+@media (max-width: 35rem) {
+  .pros { border-right: none; border-bottom: 1px solid var(--ui-border); }
+}
+.cons {
+  padding: 0.55rem 0.75rem;
+  background: #fafafa;
+  font-size: 0.75rem;
+  color: var(--ui-text-secondary);
+}
+.pros strong,
+.cons strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  color: var(--ui-text);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sql-block {
+  background: #1e293b;
+  border-radius: var(--border-radius-md, var(--ui-radius-sm));
+  padding: 0.75rem 1rem;
+  font-family: var(--font-mono, ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace);
+  font-size: 0.75rem;
+  color: #e2e8f0;
+  line-height: 1.65;
+  margin-bottom: 0.65rem;
+  overflow-x: auto;
+  border: 1px solid #334155;
+}
+.sql-kw { color: #7dd3fc; }
+.sql-type { color: #fcd34d; }
+.sql-comment { color: #94a3b8; }
+
+.flash-card {
+  background: var(--color-background-primary, var(--ui-surface));
+  border: 1px solid var(--color-border-tertiary, var(--ui-border));
+  border-radius: var(--border-radius-lg, var(--ui-radius));
+  padding: 1.25rem 1rem;
+  min-height: 7.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  text-align: center;
+  margin-bottom: 0.65rem;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.flash-card:hover {
+  background: var(--color-background-secondary, var(--ui-surface-muted));
+  border-color: var(--color-border-secondary, var(--ui-border-strong));
+}
+.flash-card:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+.flash-front {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-primary, var(--ui-text));
+  max-width: 36ch;
+  line-height: 1.45;
+}
+.flash-back {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary, var(--ui-text-secondary));
+  line-height: 1.65;
+  display: none;
+  max-width: 42ch;
+  text-align: left;
+}
+.flash-hint {
+  font-size: 0.6875rem;
+  color: var(--color-text-tertiary, var(--ui-text-muted));
+  margin-top: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.flash-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+@media (max-width: 22rem) {
+  .flash-nav button {
+    min-height: 2.75rem;
+  }
+}
+.flash-nav button {
+  flex: 1;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--ui-radius-sm);
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.flash-nav button:hover {
+  background: var(--ui-surface-muted);
+  border-color: var(--ui-border-strong);
+}
+.flash-nav button:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+.flash-counter {
+  font-size: 0.75rem;
+  color: var(--color-text-tertiary, var(--ui-text-muted));
+  flex: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.tip-box {
+  background: var(--ui-accent-subtle);
+  border: 1px solid #bfdbfe;
+  border-left: 3px solid var(--ui-accent);
+  border-radius: 0 var(--ui-radius) var(--ui-radius) 0;
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.8125rem;
+  color: var(--ui-text-secondary);
+  line-height: 1.65;
+}
+.tip-box strong { color: var(--ui-text); font-weight: 600; }
+
+.warn-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-left: 3px solid #b45309;
+  border-radius: 0 var(--ui-radius) var(--ui-radius) 0;
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.8125rem;
+  color: #78350f;
+  line-height: 1.65;
+}
+.warn-box strong { font-weight: 600; color: #451a03; }
+
+.checklist { list-style: none; margin: 0; padding: 0; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary, var(--ui-text-secondary));
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--color-border-tertiary, var(--ui-border));
+  line-height: 1.5;
+}
+.checklist li:last-child { border-bottom: none; }
+.check-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: var(--ui-radius-sm);
+  background: var(--ui-surface-muted);
+  color: var(--ui-accent);
+  border: 1px solid var(--ui-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.625rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.section-divider {
+  height: 1px;
+  background: var(--color-border-tertiary, var(--ui-border));
+  margin: 1.75rem 0;
+}
+
+.guide .section-lead {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-primary, var(--ui-text));
+  margin: 0.75rem 0 0.5rem;
+}
+.guide .sql-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-primary, var(--ui-text));
+  margin: 0.85rem 0 0.35rem;
+}
+.guide .sql-label:first-of-type { margin-top: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .toc-btn,
+  .quiz-opt,
+  .flash-card,
+  .flash-nav button {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+</style>
+
+<div class="guide">
+
+<!-- Hero -->
+<div class="hero">
+  <h1>Guía de estudio — Arquitectura y almacenamiento de datos</h1>
+  <p>Resumen estructurado para evaluación: conceptos, comparativas, SQL del laboratorio, práctica y tarjetas de repaso. Avanza por secciones según el índice.</p>
+</div>
+
+<!-- Tabla de contenidos -->
+<nav class="toc" aria-label="Índice de secciones">
+  <a href="#s1" class="toc-btn"><span class="num">01</span><span class="label">¿Qué es un Data Warehouse?</span></a>
+  <a href="#s2" class="toc-btn"><span class="num">02</span><span class="label">OLTP vs OLAP</span></a>
+  <a href="#s3" class="toc-btn"><span class="num">03</span><span class="label">Calidad e integridad de datos</span></a>
+  <a href="#s4" class="toc-btn"><span class="num">04</span><span class="label">Tecnologías: DW, Data Mart, Data Lake</span></a>
+  <a href="#s5" class="toc-btn"><span class="num">05</span><span class="label">Modelado dimensional</span></a>
+  <a href="#s6" class="toc-btn"><span class="num">06</span><span class="label">SQL básico del laboratorio</span></a>
+  <a href="#s7" class="toc-btn"><span class="num">07</span><span class="label">Preguntas de práctica</span></a>
+  <a href="#s8" class="toc-btn"><span class="num">08</span><span class="label">Tarjetas de memoria</span></a>
+</nav>
+
+<div class="section-divider"></div>
+
+<!-- SECCIÓN 1: Data Warehouse -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <span class="section-badge">Sección 01</span>
+    <h2>¿Qué es un Data Warehouse?</h2>
+  </div>
+
+  <div class="concept-card">
+    <div class="term">Data Warehouse (DW) — Bodega de datos</div>
+    <div class="def">Es una base de datos centralizada que concentra información histórica de la organización, orientada al <strong>análisis</strong> y a la toma de decisiones. No sustituye los sistemas operacionales del día a día; sirve para <em>consultar y cruzar</em> datos en el tiempo.</div>
+    <div class="ejemplo">Si cada punto de venta registra en su propio sistema, el DW integra esas fuentes en un repositorio único y consistente para reporting ejecutivo y analítica.</div>
+  </div>
+
+  <div class="tip-box">
+    <strong>Cuatro características habituales del DW (memorizar):</strong><br>
+    1. <strong>Integrado:</strong> unifica datos de múltiples fuentes (ERP, CRM, POS, inventario).<br>
+    2. <strong>No volátil:</strong> los hechos cargados no se alteran como en un sistema transaccional.<br>
+    3. <strong>Orientado a temas:</strong> se organiza por áreas de negocio (ventas, clientes, productos).<br>
+    4. <strong>Variable en el tiempo:</strong> conserva histórico para tendencias y comparaciones.
+  </div>
+
+  <div class="warn-box">
+    <strong>Caso Retail Express</strong> — Varias tiendas con sistemas desconectados dificultan comparar indicadores, demoran reportes y limitan el análisis de tendencias. Un DW aborda la integración y la consulta analítica de forma centralizada.
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SECCIÓN 2: OLTP vs OLAP -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <span class="section-badge">Sección 02</span>
+    <h2>OLTP vs OLAP</h2>
+  </div>
+
+  <div class="tip-box"><strong>Mnemotecnia:</strong> OLTP — operaciones y <em>transacciones</em> en tiempo casi real. OLAP — consultas <em>analíticas</em> sobre grandes volúmenes históricos.</div>
+
+  <div class="guide-table-scroll" role="region" aria-label="Tabla comparativa OLTP y OLAP">
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>Característica</th>
+        <th><span class="tag-oltp">OLTP</span></th>
+        <th><span class="tag-olap">OLAP</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>¿Para qué sirve?</strong></td><td>Operaciones del día a día</td><td>Análisis de negocios</td></tr>
+      <tr><td><strong>¿Qué tan rápido?</strong></td><td>Milisegundos — muy rápido</td><td>Segundos o minutos — consultas pesadas</td></tr>
+      <tr><td><strong>¿Qué datos maneja?</strong></td><td>Datos actuales (hoy)</td><td>Datos históricos (años)</td></tr>
+      <tr><td><strong>¿Quién lo usa?</strong></td><td>Cajeros, empleados operativos</td><td>Gerentes, analistas</td></tr>
+      <tr><td><strong>Ejemplo de consulta</strong></td><td>“¿Qué vendió la caja 4 hoy?”</td><td>“¿Ventas por región en los últimos cinco años?”</td></tr>
+      <tr><td><strong>Ejemplos reales</strong></td><td>Supermercado, banco, aerolíneas</td><td>Data Warehouse, herramientas BI</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="warn-box">
+    <strong>Riesgo de mezclar cargas</strong> — Ejecutar analítica pesada sobre el OLTP puede degradar el rendimiento operativo (colas, cajas, reservas). El DW separa la carga analítica de la transaccional.
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SECCIÓN 3: Calidad de datos -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <span class="section-badge">Sección 03</span>
+    <h2>Calidad e integridad de datos</h2>
+  </div>
+
+  <div class="concept-card">
+    <div class="term">Calidad de datos</div>
+    <div class="def">La información debe ser <strong>correcta</strong>, <strong>completa</strong>, <strong>consistente</strong> entre sistemas y <strong>utilizable</strong> para el negocio.</div>
+    <div class="ejemplo">Errores en origen se propagan a tableros y decisiones; por eso gobierno del dato y reglas de calidad son parte del diseño del DW.</div>
+  </div>
+
+  <p class="section-lead">Problemas frecuentes</p>
+
+  <div class="data-problem">
+    <div class="problem-icon icon-dup">D</div>
+    <div class="problem-body">
+      <div class="title">Datos duplicados</div>
+      <div class="desc">El mismo registro aparece más de una vez con variaciones menores. Infla métricas y distorsiona análisis.</div>
+      <div class="example">Ej.: “Juan Pérez” y “Juan Perez” tratados como dos clientes.</div>
+    </div>
+  </div>
+  <div class="data-problem">
+    <div class="problem-icon icon-empty">∅</div>
+    <div class="problem-body">
+      <div class="title">Datos incompletos (vacíos / null)</div>
+      <div class="desc">Faltan campos obligatorios. Dificulta segmentación, contacto o cumplimiento.</div>
+      <div class="example">Ej.: ciudad o correo nulos en facturación electrónica.</div>
+    </div>
+  </div>
+  <div class="data-problem">
+    <div class="problem-icon icon-inc">!</div>
+    <div class="problem-body">
+      <div class="title">Datos inconsistentes</div>
+      <div class="desc">El mismo hecho figura distinto según el sistema. Reduce confianza en los tableros.</div>
+      <div class="example">Ej.: precio distinto en web y en tienda física para el mismo producto.</div>
+    </div>
+  </div>
+  <div class="data-problem">
+    <div class="problem-icon icon-typo">T</div>
+    <div class="problem-body">
+      <div class="title">Errores tipográficos o de formato</div>
+      <div class="desc">Ortografía y mayúsculas inconsistentes rompen agrupaciones y cruces.</div>
+      <div class="example">Ej.: “Electronica” vs “Electrónica” como categorías distintas.</div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>Limpieza y estandarización (resumen):</strong><br>
+    • Deduplicar con claves o reglas de matching.<br>
+    • Normalizar texto (mayúsculas/minúsculas, trim).<br>
+    • Valores por defecto documentados para faltantes (“Sin especificar”).<br>
+    • Nomenclatura única de categorías y catálogos.
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SECCIÓN 4: Tecnologías -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <span class="section-badge">Sección 04</span>
+    <h2>Tecnologías: DW, Data Mart y Data Lake</h2>
+  </div>
+
+  <div class="concept-card">
+    <div class="term">Data Warehouse (DW)</div>
+    <div class="def">Repositorio central de datos estructurados para toda la empresa. Integra fuentes mediante ETL (o variantes), con modelo orientado al análisis y a rendimiento de consultas de negocio.</div>
+    <div class="ejemplo">Equivalente a un almacén central con datos curados y esquema definido para BI.</div>
+  </div>
+
+  <div class="concept-card">
+    <div class="term">Data Mart</div>
+    <div class="def">Subconjunto del DW (o enfoque inicial) dedicado a <em>un dominio</em>: ventas, finanzas, marketing. Suele ser más acotado y desplegable con menor alcance que un DW corporativo completo.</div>
+    <div class="ejemplo">Área de ventas con sus dimensiones y hechos sin exponer todo el repositorio enterprise.</div>
+  </div>
+
+  <div class="concept-card">
+    <div class="term">Data Lake</div>
+    <div class="def">Almacenamiento que admite datos en formato crudo o variado (logs, JSON, binarios, etc.). La transformación y el esquema suelen aplicarse según el caso de uso posterior (Big Data, ML).</div>
+    <div class="ejemplo">Ingesta masiva sin modelo rígido al inicio; gobierno y catálogo son críticos para evitar un “pantano de datos”.</div>
+  </div>
+
+  <div class="guide-table-scroll" role="region" aria-label="Tabla comparativa Data Warehouse y Data Lake">
+  <table class="comparison-table">
+    <thead>
+      <tr><th>Característica</th><th>Data Warehouse</th><th>Data Lake</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Datos</td><td>Estructurados</td><td>Estructurados, semi y no estructurados</td></tr>
+      <tr><td>Ingesta</td><td>ETL: transforma antes o al cargar (según diseño)</td><td>Suele cargarse en crudo; transformación posterior (ELT)</td></tr>
+      <tr><td>Uso principal</td><td>Reportes y BI</td><td>Big Data, ML, IoT</td></tr>
+      <tr><td>Costo</td><td>Mayor en modelado y optimización para consulta</td><td>Suele ser menor el costo de almacenamiento bruto; mayor esfuerzo en gobierno</td></tr>
+      <tr><td>Ejemplo</td><td>Indicadores de ventas retail</td><td>Análisis de comportamiento a escala (streaming, logs)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="tip-box">
+    <strong>ETL</strong> — Extract, Transform, Load: extraer de sistemas fuente, transformar (limpieza, conformado) y cargar al DW. Es el proceso típico de alimentación de un almacén analítico.
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SECCIÓN 5: Modelado Dimensional -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <span class="section-badge">Sección 05</span>
+    <h2>Modelado dimensional — Tres esquemas habituales</h2>
+  </div>
+
+  <div class="concept-card">
+    <div class="term">Hechos y Dimensiones</div>
+    <div class="def">
+      <strong>Tabla de hechos:</strong> almacena <em>medidas</em> numéricas del proceso (cantidad, importe, margen). Cada fila representa un evento de negocio a un nivel de granularidad definido.<br><br>
+      <strong>Tablas de dimensión:</strong> aportan <em>contexto</em> (quién, qué, cuándo, dónde): cliente, producto, fecha, ubicación.
+    </div>
+    <div class="ejemplo">Un importe de venta es la medida en hechos; cliente, producto, ciudad y fecha son dimensiones que describen ese hecho.</div>
+  </div>
+
+  <div class="concept-card">
+    <div class="term">Granularidad</div>
+    <div class="def">Nivel de detalle de cada fila en la tabla de hechos (por línea de ticket, por día, por tienda-mes, etc.). Afecta volumen, agregaciones disponibles y diseño de consultas.</div>
+  </div>
+
+  <div class="model-card">
+    <div class="model-header model-estrella">Modelo en estrella</div>
+    <div class="model-body">Una tabla de hechos central y dimensiones desnormalizadas conectadas solo al hecho. Esquema simple; pocas tablas en el camino del JOIN frente a copo de nieve.</div>
+    <div class="model-pros-cons">
+      <div class="pros"><strong>Ventajas</strong>Consultas directas y comprensibles. Muy usado en cubos y herramientas de BI.</div>
+      <div class="cons"><strong>Desventajas</strong>Mayor redundancia en dimensiones anchas. Cambios en jerarquías pueden ser costosos.</div>
+    </div>
+  </div>
+
+  <div class="model-card">
+    <div class="model-header model-copo">Modelo copo de nieve</div>
+    <div class="model-body">Dimensiones normalizadas en varias tablas relacionadas (p. ej., producto → categoría → subcategoría). Menos redundancia; más JOINs.</div>
+    <div class="model-pros-cons">
+      <div class="pros"><strong>Ventajas</strong>Menor duplicación; integridad referencial más explícita en jerarquías.</div>
+      <div class="cons"><strong>Desventajas</strong>Más tablas y joins; diseño y mantenimiento más exigentes.</div>
+    </div>
+  </div>
+
+  <div class="model-card">
+    <div class="model-header model-constelacion">Modelo constelación (galaxia)</div>
+    <div class="model-body">Varias tablas de hechos comparten dimensiones conformadas (p. ej., ventas y compras con las mismas dimensiones producto y fecha).</div>
+    <div class="model-pros-cons">
+      <div class="pros"><strong>Ventajas</strong>Integra varios procesos de negocio sin duplicar dimensiones innecesariamente.</div>
+      <div class="cons"><strong>Desventajas</strong>Mayor complejidad de modelo y gobierno; requiere disciplina en conformado.</div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>Criterio de elección (resumen)</strong><br>
+    • <strong>Estrella:</strong> prioridad en simplicidad y rendimiento de consultas típicas.<br>
+    • <strong>Copo de nieve:</strong> prioridad en normalización de dimensiones complejas.<br>
+    • <strong>Constelación:</strong> varios hechos de negocio alineados con dimensiones compartidas.
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SECCIÓN 6: SQL -->
+<div class="section" id="s6">
+  <div class="section-header">
+    <span class="section-badge">Sección 06</span>
+    <h2>SQL del laboratorio — Referencia</h2>
+  </div>
+
+  <p class="section-lead" style="font-weight:400;color:var(--color-text-secondary, #475569);margin-top:0;">El laboratorio usa un modelo en estrella para ventas. Consultas representativas:</p>
+
+  <p class="sql-label">Dimensión de clientes</p>
+  <div class="sql-block"><span class="sql-kw">CREATE TABLE</span> dim_cliente (<br>
+  &nbsp;&nbsp;id_cliente <span class="sql-type">SERIAL PRIMARY KEY</span>,<br>
+  &nbsp;&nbsp;nombre_cliente <span class="sql-type">VARCHAR(100)</span> <span class="sql-kw">NOT NULL</span><br>
+);</div>
+
+  <p class="sql-label">Tabla de hechos de ventas</p>
+  <div class="sql-block"><span class="sql-kw">CREATE TABLE</span> fact_ventas (<br>
+  &nbsp;&nbsp;id_venta <span class="sql-type">SERIAL PRIMARY KEY</span>,<br>
+  &nbsp;&nbsp;id_cliente <span class="sql-type">INT</span>,&nbsp;&nbsp;<span class="sql-comment">-- FK → dim_cliente</span><br>
+  &nbsp;&nbsp;id_producto <span class="sql-type">INT</span>,&nbsp;<span class="sql-comment">-- FK → dim_producto</span><br>
+  &nbsp;&nbsp;id_ciudad <span class="sql-type">INT</span>,<br>
+  &nbsp;&nbsp;id_fecha <span class="sql-type">INT</span>,<br>
+  &nbsp;&nbsp;cantidad <span class="sql-type">INT</span>,<br>
+  &nbsp;&nbsp;precio_unitario <span class="sql-type">NUMERIC(12,2)</span>,<br>
+  &nbsp;&nbsp;total_venta <span class="sql-type">NUMERIC(12,2)</span><br>
+);</div>
+
+  <p class="sql-label">Agregación por producto</p>
+  <div class="sql-block"><span class="sql-kw">SELECT</span> p.nombre_producto,<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="sql-kw">SUM</span>(f.total_venta) <span class="sql-kw">AS</span> total<br>
+<span class="sql-kw">FROM</span> fact_ventas f<br>
+<span class="sql-kw">JOIN</span> dim_producto p <span class="sql-kw">ON</span> f.id_producto = p.id_producto<br>
+<span class="sql-kw">GROUP BY</span> p.nombre_producto;</div>
+
+  <div class="tip-box">
+    <strong>Patrón estrella en SQL:</strong> los hechos guardan claves foráneas; los atributos descriptivos viven en dimensiones. Las agregaciones (<code style="font-size:0.85em;">SUM</code>, <code style="font-size:0.85em;">COUNT</code>) se aplican sobre columnas de hechos junto con <code style="font-size:0.85em;">GROUP BY</code> de dimensiones.
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SECCIÓN 7: Preguntas de práctica -->
+<div class="section" id="s7">
+  <div class="section-header">
+    <span class="section-badge">Sección 07</span>
+    <h2>Preguntas de práctica</h2>
+  </div>
+
+  <div class="quiz-container" id="quiz"></div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- SECCIÓN 8: Tarjetas de memoria -->
+<div class="section" id="s8">
+  <div class="section-header">
+    <span class="section-badge">Sección 08</span>
+    <h2>Tarjetas de memoria</h2>
+  </div>
+
+  <p class="section-lead" style="font-weight:400;color:var(--color-text-secondary, #475569);margin-top:0;">Pulse la tarjeta para mostrar u ocultar la respuesta. Use los botones para avanzar o retroceder.</p>
+
+  <div class="flash-container">
+    <div class="flash-card" id="flash-card" role="button" tabindex="0" onclick="flipCard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard();}">
+      <div class="flash-front" id="flash-front"></div>
+      <div class="flash-back" id="flash-back"></div>
+      <div class="flash-hint" id="flash-hint">Pulse para ver la respuesta</div>
+    </div>
+    <div class="flash-nav">
+      <button type="button" onclick="prevCard()">Anterior</button>
+      <span class="flash-counter" id="flash-counter">1 / 10</span>
+      <button type="button" onclick="nextCard()">Siguiente</button>
+    </div>
+  </div>
+
+</div>
+
+</div>
+
+<script>
+// QUIZ
+const questions = [
+  {
+    q: "¿Cuál es la principal diferencia entre OLTP y OLAP?",
+    opts: [
+      "OLTP es más caro que OLAP",
+      "OLTP registra operaciones del día a día; OLAP analiza datos históricos",
+      "OLAP se usa solo en bancos",
+      "OLTP solo funciona con datos de clientes"
+    ],
+    ans: 1,
+    feedback: "Correcto. OLTP (transaccional) maneja operaciones diarias en tiempo real. OLAP (analítico) procesa grandes volúmenes de datos históricos para análisis estratégico."
+  },
+  {
+    q: "En el modelo estrella, ¿qué contiene la tabla de hechos?",
+    opts: [
+      "Los nombres de clientes y productos",
+      "Las categorías de los productos",
+      "Métricas numéricas (ventas, cantidades) y claves foráneas a las dimensiones",
+      "Solo las fechas de las transacciones"
+    ],
+    ans: 2,
+    feedback: "Correcto. La tabla de hechos concentra medidas (p. ej., total_venta, cantidad) y claves hacia dimensiones. Textos y jerarquías descriptivas van en tablas de dimensión."
+  },
+  {
+    q: "Retail Express tiene datos de ventas con el nombre 'Valparaiso' en algunas tiendas y 'Valparaíso' en otras. ¿Qué tipo de problema es este?",
+    opts: [
+      "Datos duplicados",
+      "Datos incompletos",
+      "Datos inconsistentes / error tipográfico",
+      "Error crítico de precio"
+    ],
+    ans: 2,
+    feedback: "Correcto. Es inconsistencia / variación de formato. El sistema puede tratar dos grafías como entidades distintas y fallar agrupaciones geográficas."
+  },
+  {
+    q: "¿Qué es ETL?",
+    opts: [
+      "Un tipo de base de datos NoSQL",
+      "El proceso de Extraer, Transformar y Cargar datos hacia un DW",
+      "Un lenguaje de programación para análisis de datos",
+      "Una arquitectura de microservicios"
+    ],
+    ans: 1,
+    feedback: "Correcto. ETL: Extract (origen), Transform (limpieza y conformado), Load (carga al almacén analítico)."
+  },
+  {
+    q: "¿Cuál es la diferencia clave entre un Data Warehouse y un Data Lake?",
+    opts: [
+      "El DW es más grande que el Data Lake",
+      "El Data Lake solo guarda imágenes",
+      "El DW requiere datos estructurados y transformados; el Data Lake acepta cualquier formato sin estructurar",
+      "El Data Lake es solo para empresas financieras"
+    ],
+    ans: 2,
+    feedback: "Correcto. El DW trabaja con datos estructurados y gobernados para BI. El Data Lake admite datos en crudo y heterogéneos para usos como Big Data y ML."
+  },
+  {
+    q: "¿Por qué NO se deben ejecutar consultas analíticas pesadas directamente en el sistema OLTP de ventas?",
+    opts: [
+      "Porque el sistema OLTP no tiene datos históricos",
+      "Porque las consultas pesadas ralentizan el sistema y afectan las operaciones diarias",
+      "Porque el OLTP no tiene lenguaje SQL",
+      "Porque los datos OLTP no son confiables"
+    ],
+    ans: 1,
+    feedback: "Correcto. La competencia por CPU, E/S y bloqueos puede afectar transacciones operativas; por eso se offload la analítica a un DW u otro repositorio adecuado."
+  },
+  {
+    q: "En el modelo copo de nieve, ¿en qué se diferencia del modelo estrella?",
+    opts: [
+      "Tiene más tablas de hechos",
+      "Las dimensiones se normalizan en múltiples tablas relacionadas",
+      "Solo se usa para datos financieros",
+      "Es más rápido que el modelo estrella"
+    ],
+    ans: 1,
+    feedback: "Correcto. En copo de nieve las dimensiones se dividen en tablas relacionadas; suele reducir redundancia a costa de más JOINs respecto del esquema en estrella."
+  }
+];
+
+let answered = {};
+
+function buildQuiz() {
+  const c = document.getElementById('quiz');
+  questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.innerHTML = `
+      <div class="question">${q.q}</div>
+      <div class="quiz-options" id="opts-${i}">
+        ${q.opts.map((o, j) => `<div class="quiz-opt" onclick="answer(${i},${j})" id="opt-${i}-${j}"><span style="min-width:18px;font-weight:600;color:var(--color-text-tertiary,#64748b)">${String.fromCharCode(65+j)}.</span>${o}</div>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="fb-${i}"></div>
+    `;
+    c.appendChild(div);
+  });
+}
+
+function answer(qi, oi) {
+  if(answered[qi]) return;
+  answered[qi] = true;
+  const q = questions[qi];
+  const fb = document.getElementById(`fb-${qi}`);
+  q.opts.forEach((_, j) => {
+    const el = document.getElementById(`opt-${qi}-${j}`);
+    if(j === q.ans) el.classList.add(oi === q.ans ? 'correct' : 'revealed');
+    else if(j === oi) el.classList.add('wrong');
+  });
+  fb.className = 'quiz-feedback show ' + (oi === q.ans ? 'ok' : 'fail');
+  fb.textContent = (oi === q.ans ? 'Correcto. ' : 'Incorrecto. ') + q.feedback;
+}
+
+buildQuiz();
+
+// FLASHCARDS
+const cards = [
+  { front: "¿Cuáles son las 4 características de un Data Warehouse?", back: "1. Integrado (múltiples fuentes)\n2. No volátil (datos permanentes)\n3. Orientado a temas (por áreas)\n4. Variable en el tiempo (histórico)" },
+  { front: "¿Qué significa OLTP?", back: "Online Transaction Processing — Sistema transaccional para operaciones del día a día. Rápido, registra compras, pagos, reservas en tiempo real." },
+  { front: "¿Qué significa OLAP?", back: "Online Analytical Processing — Sistema analítico para análisis histórico y toma de decisiones estratégicas. Consultas complejas sobre grandes volúmenes de datos." },
+  { front: "¿Qué es un Data Mart?", back: "Un Data Warehouse pequeño enfocado en un área específica de la empresa (ej: ventas, finanzas). Es un subconjunto del DW." },
+  { front: "¿Qué es ETL?", back: "Extract (extraer) → Transform (transformar / limpiar) → Load (cargar al DW). Es el proceso que alimenta el Data Warehouse con datos limpios y unificados." },
+  { front: "¿Qué es la granularidad en un modelo dimensional?", back: "El nivel de detalle de cada fila en la tabla de hechos. Define qué representa una fila: ¿una venta individual? ¿un resumen diario? ¿mensual?" },
+  { front: "¿Cuál es la diferencia entre Data Warehouse y Data Lake?", back: "DW: datos estructurados, transformados vía ETL, para reportes y BI.\nData Lake: cualquier tipo de dato (crudo), sin estructurar, para Big Data y Machine Learning." },
+  { front: "¿Qué ventaja tiene el modelo estrella sobre el copo de nieve?", back: "El modelo estrella es más simple y rápido en consultas (menos JOINs). Ideal para dashboards. El copo de nieve es más ordenado pero más lento." },
+  { front: "Nombra 4 problemas comunes de calidad de datos", back: "1. Duplicados (Juan Pérez / Juan Perez)\n2. Incompletos (ciudad vacía)\n3. Inconsistentes (distintos precios en distintos sistemas)\n4. Errores tipográficos (Electronica / Electrónica)" },
+  { front: "¿Para qué sirve el modelo constelación?", back: "Para empresas grandes con múltiples procesos. Tiene varias tablas de hechos que comparten dimensiones comunes. Escala bien pero es más complejo de mantener." }
+];
+
+let currentCard = 0;
+let flipped = false;
+
+function renderCard() {
+  const c = cards[currentCard];
+  document.getElementById('flash-front').textContent = c.front;
+  document.getElementById('flash-back').style.whiteSpace = 'pre-line';
+  document.getElementById('flash-back').textContent = c.back;
+  document.getElementById('flash-front').style.display = 'block';
+  document.getElementById('flash-back').style.display = 'none';
+  document.getElementById('flash-hint').textContent = 'Pulse para ver la respuesta';
+  document.getElementById('flash-counter').textContent = `${currentCard+1} / ${cards.length}`;
+  flipped = false;
+}
+
+function flipCard() {
+  flipped = !flipped;
+  document.getElementById('flash-front').style.display = flipped ? 'none' : 'block';
+  document.getElementById('flash-back').style.display = flipped ? 'block' : 'none';
+  document.getElementById('flash-hint').textContent = flipped ? 'Pulse para ocultar' : 'Pulse para ver la respuesta';
+}
+
+function nextCard() {
+  currentCard = (currentCard + 1) % cards.length;
+  renderCard();
+}
+
+function prevCard() {
+  currentCard = (currentCard - 1 + cards.length) % cards.length;
+  renderCard();
+}
+
+renderCard();
+</script>
